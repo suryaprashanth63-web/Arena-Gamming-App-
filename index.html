@@ -146,7 +146,26 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Sego
 .bar.rg{height:1.15rem;margin-top:.25rem;border-color:#d47a1a;background:#221204}.bar.rg i{background:linear-gradient(90deg,#d9531e,#ffd24d)}.bar.rg u{font-size:.78rem;line-height:.98rem}
 #cmb{position:absolute;left:2rem;top:15.2rem;font:900 2.5rem Georgia,serif;color:#ffe08a;text-shadow:0 0 1.2rem #ff6a1a,0 2px 4px #000;opacity:0;transform:scale(.8);transition:opacity .15s,transform .15s;pointer-events:none}
 #cmb.on{opacity:1;transform:scale(1)}
-#ban{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);font:900 5.4rem Georgia,serif;letter-spacing:.14em;color:#ffe08a;text-shadow:0 0 2.5rem #ff4d4d,0 4px 10px #000;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:6;white-space:nowrap}
+#ban{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);font:900 3.8rem Georgia,serif;letter-spacing:.1em;color:#ffe08a;text-shadow:0 0 2.5rem #ff4d4d,0 4px 10px #000;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:6;max-width:92%;text-align:center;line-height:1.15}
+#trbar{position:absolute;top:5.1rem;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:.8rem;background:#1a0f08dd;border:.14rem solid #d4af5a;border-radius:2rem;padding:.28rem .4rem .28rem 1rem;z-index:5;pointer-events:auto}
+#trbar.on{display:flex}#trbar span{font:800 .95rem sans-serif;color:#ffe6b0;white-space:nowrap}
+/* Pre-Fight VS Screen (#svs) */
+#svs{justify-content:space-between;padding:1.8rem 2.4rem;background:radial-gradient(ellipse at 50% 45%,#4b1912,#140906 72%);z-index:4;pointer-events:none}
+#svs button{pointer-events:auto}
+.vs-top{font:900 1.45rem Georgia,serif;letter-spacing:.14em;color:#ffe08a;background:#160b06cc;border:.14rem solid #c89d4c;border-radius:2rem;padding:.4rem 1.8rem;text-shadow:0 2px 6px #000}
+.vs-top.boss{border-color:#ff5244;color:#ffaa90;background:#3a0909cc}
+.vs-row{width:100%;flex:1;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;margin:.8rem 0}
+.vs-card{flex:1;height:100%;max-height:28rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#2d1b0fcc,#140b06ee);border:.18rem solid #c89d4c;border-radius:.8rem;padding:.9rem 1.2rem;box-shadow:0 8px 28px #000a}
+.vs-card.right{border-color:#b84438}
+.vs-pv{width:100%;height:19rem;position:relative;z-index:4}
+.vs-name{font:900 1.85rem Georgia,serif;color:#fff2c2;letter-spacing:.06em;text-align:center}
+.vs-meta{font:800 .95rem sans-serif;color:#d6be96;text-align:center}
+.vs-tag{font:900 .85rem sans-serif;letter-spacing:.12em;padding:.2rem .8rem;border-radius:1rem;background:#3a2715;color:#ffe08a;border:1px solid #c89d4c}
+.vs-card.right .vs-tag.boss{background:#7c1410;border-color:#ff8a70;color:#fff}
+.vs-mid{display:flex;flex-direction:column;align-items:center;gap:.9rem;min-width:14rem}
+.vs-emblem{font:italic 900 5.4rem Georgia,serif;background:linear-gradient(#fff6c4,#f0a830 52%,#b02418);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 12px #000)}
+.vs-stg{font:800 1.05rem sans-serif;color:#ffe6b0;letter-spacing:.1em;text-align:center}
+.wdef{font:900 1.35rem 'Segoe UI',sans-serif;letter-spacing:.08em;color:#ffd875;text-shadow:0 2px 6px #000;margin-bottom:.35rem;text-align:center}
 #ban.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .cg{position:absolute;bottom:1.2rem;display:flex;gap:1rem;align-items:flex-end;transform-origin:bottom center}#lc{left:1.4rem;transform-origin:bottom left}#rc{right:1.4rem;transform-origin:bottom right}
 #joy{position:relative;width:10.5rem;height:10.5rem;border-radius:50%;border:.2rem solid #d4af5a99;background:radial-gradient(circle,#2c231688,#0b0e15cc);touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -266,8 +285,33 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Sego
  <div class="dojo-dock" id="ddock"></div>
 </div>
 
+<!-- Pre-Fight VS Screen (#svs) -->
+<div class="s" id="svs">
+ <div class="vs-top" id="vs-mode">STAGE 1 &bull; NORMAL VILLAIN</div>
+ <div class="vs-row">
+  <div class="vs-card left">
+   <span class="vs-tag">YOU &bull; CHALLENGER</span>
+   <div class="vs-pv" id="pv-vsl"></div>
+   <b class="vs-name" id="vs-pn">SHADOW RONIN</b>
+   <span class="vs-meta" id="vs-pmeta">Lv.1 &bull; Katana</span>
+  </div>
+  <div class="vs-mid">
+   <div class="vs-emblem">VS</div>
+   <div class="vs-stg" id="vs-stg">MIST GRAVEYARD</div>
+   <button class="b r" id="vs-btn" onclick="beginArenaFight()">FIGHT NOW!</button>
+  </div>
+  <div class="vs-card right">
+   <span class="vs-tag" id="vs-ebadge">VILLAIN</span>
+   <div class="vs-pv" id="pv-vsr"></div>
+   <b class="vs-name" id="vs-en">GRAVE THRASHER</b>
+   <span class="vs-meta" id="vs-emeta">Stage 1 &bull; HP 100</span>
+  </div>
+ </div>
+</div>
+
 <!-- Arena Match (#sm) -->
 <div class="s" id="sm">
+<div id="trbar"><span id="trtxt">TRAINING PRACTICE &bull; Test Strikes, Kicks, Combos &amp; ULT!</span><button class="b sm r" onclick="finishTraining()">FINISH TRAINING &rarr; STAGE 1</button></div>
 <button class="xb" onclick="pause()">&#10005;</button>
 <div class="mid"><b id="mt"></b><small id="me"></small></div>
 <div class="tr"><span class="pill" id="dm"></span><button class="b dk sm" id="camb" onclick="tglCam()"></button><button class="b dk sm round bgmb" onclick="tglBgm()"></button><button class="b dk sm round snb" onclick="tglSnd()"></button></div>
@@ -285,6 +329,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Sego
  <img id="bambg" alt="">
  <div class="winbox">
   <h1 class="wintit" id="rt">You win!</h1>
+  <div class="wdef" id="w-defeat"></div>
   <div id="wrows" style="width:100%"></div>
   <div class="wtot"><span id="w-xp">&#9733; +0</span><span id="w-tot"><i class="coin-i"></i> 0</span></div>
   <div id="w-extra" style="font-weight:800;color:#ffe6b0;font-size:1.15rem;text-align:center"></div>
@@ -296,7 +341,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Sego
 <div class="s" id="sd"><div class="hd"><button class="b dk sm" onclick="go('swm')">&larr; MAP</button><h2>DAILY REWARDS &amp; QUESTS</h2><span class="pill" id="dp"></span></div><div class="bd"><div class="ar"><h3>7-DAY LOGIN REWARDS</h3><div class="dgrid" id="dgrid"></div></div><div class="ar"><h3>COMBAT QUESTS</h3><div id="qlist" style="display:flex;flex-direction:column;gap:.65rem"></div></div></div></div>
 
 <!-- Settings (#ss) -->
-<div class="s" id="ss"><div class="hd"><button class="b dk sm" onclick="go('swm')">&larr; MAP</button><h2>SETTINGS</h2><span class="pill">v4.0 SHADOW DOJO</span></div><div class="bd" id="slist"></div></div>
+<div class="s" id="ss"><div class="hd"><button class="b dk sm" onclick="go('swm')">&larr; MAP</button><h2>SETTINGS</h2><span class="pill">v5.0 SHADOW VS</span></div><div class="bd" id="slist"></div></div>
 <div id="tt"></div>
 </div>
 <script>
@@ -358,7 +403,7 @@ const QUESTS=[{id:'wins',t:'Win 3 Matches',k:'wins',goal:3,rew:60},{id:'parries'
 const IM={};for(const k in IMG){const i=new Image();i.src='data:image/webp;base64,'+IMG[k];IM[k]=i}
 document.querySelectorAll('.lgi').forEach(e=>e.src=IM.logo.src);
 
-function defSave(){return{c:120,d:15,m:Array(12).fill(0),xp:Array(12).fill(0),u:[0],jo:[1,0,0,0],wo:[1,0,0,0],eo:[1,0,0,0],aro:[1,0,0,0],hlo:[1,0,0,0],sho:[1,0,0,0],w:0,ench:0,ar:0,hl:0,sh:0,st:0,en:0,maxSt:0,maxEn:0,stars:{},bestWave:0,snd:1,bgm:1,vib:1,gfx:1,bsz:1,cam:0,shadow:1,sel:0,has:0,df:1,node:'tour',day:0,lastDay:'',q:{wins:0,parries:0,ults:0},qc:{}}}
+function defSave(){return{c:120,d:15,m:Array(12).fill(0),xp:Array(12).fill(0),u:[0],jo:[1,0,0,0],wo:[1,0,0,0],eo:[1,0,0,0],aro:[1,0,0,0],hlo:[1,0,0,0],sho:[1,0,0,0],w:0,ench:0,ar:0,hl:0,sh:0,st:0,en:0,maxSt:0,maxEn:0,stars:{},bestWave:0,snd:1,bgm:1,vib:1,gfx:1,bsz:1,cam:0,shadow:1,sel:0,has:0,trained:0,df:1,node:'tour',day:0,lastDay:'',q:{wins:0,parries:0,ults:0},qc:{}}}
 let S=(()=>{const d=defSave();
  try{Object.assign(d,JSON.parse(localStorage.getItem('afc1')||'{}'))}catch(e){}
  for(const k of['xp','m'])if(!Array.isArray(d[k])||d[k].length<12)d[k]=Array(12).fill(0);
@@ -366,6 +411,7 @@ let S=(()=>{const d=defSave();
  if(!d.stars||typeof d.stars!=='object')d.stars={};
  if(!d.q||typeof d.q!=='object')d.q={wins:0,parries:0,ults:0};
  if(!d.qc||typeof d.qc!=='object')d.qc={};
+ if(!d.trained&&(d.maxSt>0||d.maxEn>0||(d.q&&d.q.wins>0)))d.trained=1;
  return d})();
 function save(){try{localStorage.setItem('afc1',JSON.stringify(S))}catch(e){}}
 function lvInfo(k){let x=S.xp[k]||0,lv=1;while(lv<20&&x>=lv*60){x-=lv*60;lv++}return{lv,rem:x,need:lv*60}}
@@ -451,8 +497,8 @@ function updateTopBar(){
 }
 function go(id){
  document.querySelectorAll('.s').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');
- const showCv=(id=='sm'||id=='sc'||id=='sa');cv.style.display=showCv?'block':'none';
- cv.classList.toggle('sel3d',id=='sc'||id=='sa');
+ const showCv=(id=='sm'||id=='sc'||id=='sa'||id=='svs');cv.style.display=showCv?'block':'none';
+ cv.classList.toggle('sel3d',id=='sc'||id=='sa'||id=='svs');
  fx2d.style.display=id=='sm'?'block':'none';cur=id;snds();applyCtrlScale();updateTopBar();
  if(id!='sm')stopBgm();else startBgm();
  if(showCv)fit();
@@ -460,6 +506,7 @@ function go(id){
  if(id=='sc'){buildSel();initSelect3D()}
  if(id=='sl')buildLvls();
  if(id=='sa'){TRY_ON=false;buildDojo();initDojo3D()}
+ if(id=='svs')initVs3D();
  if(id=='sd')buildDaily();
  if(id=='ss'){RST_CONF=0;buildSet()}
  if(id=='st'){$('tp').textContent=`COINS: ${S.c} \u2022 DIAMONDS: ${S.d} \u2022 BEST WAVE: ${S.bestWave||0}`;$('rs').classList.toggle('no',!S.has)}
@@ -467,8 +514,10 @@ function go(id){
 }
 function openArm(){back=(cur=='sa')?back:(cur=='sm'||cur=='sr'?'swm':cur);go('sa')}
 $('sw').onclick=()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}A();go('st')};
-function resume(){MODE='campaign';if(S.has){if(startMatch())go('sm')}}
-function enter(){S.has=1;save();if(startMatch())go('sm')}
+function launchMatch(){if(startMatch())openVsScreen()}
+function resume(){MODE='campaign';if(S.has)launchMatch()}
+function enter(){S.has=1;save();launchMatch()}
+function finishTraining(){S.trained=1;S.node='tour';MODE='campaign';save();toast('Training Complete! Fighting Normal Villains → Boss');launchMatch()}
 function tglCam(){S.cam=S.cam?0:1;save();snds();snd('ui');toast(S.cam?'Action Camera (Over-Shoulder)':'Fight Camera (Classic 3D)')}
 function setDf(i){S.df=i;save();if(cur=='swm')buildMap();snd('ui')}
 
@@ -477,7 +526,7 @@ const MAP_NODES=[
  {id:'tour',n:'Tournament',x:28,y:40,ic:'&#127942;',mode:'campaign',d:'Fight through all 20 arena challengers.'},
  {id:'boss',n:'Boss Duel',x:45,y:51,ic:'&#128127;',boss:1,mode:'bossrush',d:'Face all 5 Stage Bosses back-to-back!'},
  {id:'surv',n:'Survival',x:63,y:34,ic:'&#9876;',mode:'survival',d:'Endless enemy waves (+25 HP per KO).'},
- {id:'train',n:'Training',x:68,y:66,ic:'&#129355;',mode:'training',d:'Infinite Chakra & Rage practice dojo.'},
+ {id:'train',n:'Training',x:68,y:66,ic:'&#129355;',mode:'training',d:'Round 0 Practice: Master combos & ULT before Tournament.'},
  {id:'lvls',n:'Stages',x:22,y:72,ic:'&#9733;',open:'sl',d:'View & replay any unlocked stage.'}
 ];
 function buildMap(){
@@ -489,7 +538,9 @@ function buildMap(){
  $('ms-art').innerHTML=`<svg viewBox="0 0 260 110"><circle cx="195" cy="36" r="24" fill="rgba(255,230,170,0.45)"/><path d="M0,110 L0,85 L35,70 L70,88 L120,62 L175,85 L260,65 L260,110 Z" fill="#1b0c08"/><path d="M88,92 L95,62 L85,48 L96,35 L108,48 L100,62 L110,92 Z M155,92 L162,58 L152,44 L164,32 L175,45 L167,58 L178,92 Z" fill="#090403"/></svg>`;
 
  const stageNum=S.st*4+S.en+1,doneCnt=S.maxSt*4+S.maxEn;
- $('ms-sub').textContent=nd.id==='tour'?`Stage ${stageNum}/20`:nd.id==='boss'?'5 Boss Gauntlet':nd.id==='surv'?`Best Wave: ${S.bestWave||0}`:'Free Practice';
+ const curIsBoss=(S.en===3);
+ const tourTxt=!S.trained?'1st: Training Warmup → Stage 1/20':`Stage ${stageNum}/20 • ${curIsBoss?'STAGE BOSS!':'Villain '+(S.en+1)+'/3'}`;
+ $('ms-sub').textContent=nd.id==='tour'?tourTxt:nd.id==='boss'?'5 Boss Gauntlet':nd.id==='surv'?`Best Wave: ${S.bestWave||0}`:'Practice Round (Infinite Energy)';
  let sq='';for(let i=0;i<20;i++)sq+=`<div class="sq ${i<doneCnt?'ok':i===stageNum-1?'cur':''}"></div>`;
  $('ms-sqs').innerHTML=sq;
  const curDf=S.df??1,D=DF[curDf]||DF[1];
@@ -506,8 +557,9 @@ function pickNode(id){
 function fightFromMap(){
  const nd=MAP_NODES.find(x=>x.id===(S.node||'tour'))||MAP_NODES[0];
  MODE=nd.mode||'campaign';
+ if(MODE==='campaign'&&!S.trained&&S.st===0&&S.en===0){MODE='training';toast('Round 0: Training Practice first!')}
  if(MODE==='bossrush'){S.st=0;S.en=3}
- S.has=1;save();if(startMatch())go('sm');
+ S.has=1;save();launchMatch();
 }
 
 // ---------- Level Select & Character Select ----------
@@ -652,6 +704,7 @@ const FG=[
 let R3=null,SC=null,CAM=null,ARENA=null,HITS_LIGHT=null,CAM_ANG=0,CAM_POS=new (window.THREE?THREE.Vector3:Object)(0,4.5,11),CAM_TGT=new (window.THREE?THREE.Vector3:Object)(0,1.1,0);
 let SC_SEL=null,CAM_SEL=null,SEL_MODELS=[],SEL_T=0,SEL_YAW=Array(12).fill(0.38),SEL_BUILT_S=-1;
 let SC_DOJO=null,CAM_DOJO=null,DOJO_MOD=null,DOJO_T=0;
+let SC_VS=null,CAM_VS=null,VS_MOD_L=null,VS_MOD_R=null,VS_T=0,VS_CD=0;
 const POOL_PART=[],POOL_RING=[],PROJ_M=[],GHOSTS=[],ENV_PARTS=[],ORBS=[];
 
 function init3D(){
@@ -695,6 +748,45 @@ function initDojo3D(){
  rebuildDojoModel();
 }
 
+function initVs3D(){
+ if(!init3D())return;
+ if(!SC_VS){
+  SC_VS=new THREE.Scene();CAM_VS=new THREE.PerspectiveCamera(35,1,0.2,30);CAM_VS.position.set(0,1.18,4.1);CAM_VS.lookAt(0,1.02,0);
+  SC_VS.add(new THREE.HemisphereLight(0xffe0b0,0x2a1810,1.35));
+  const d=new THREE.DirectionalLight(0xfff0d0,1.5);d.position.set(2,5,4);SC_VS.add(d);
+  const b=new THREE.PointLight(0xff7744,1.2,12);b.position.set(-2,2,-3);SC_VS.add(b);
+ }
+ if(VS_MOD_L){SC_VS.remove(VS_MOD_L.root);VS_MOD_L=null}
+ if(VS_MOD_R){SC_VS.remove(VS_MOD_R.root);VS_MOD_R=null}
+ if(!G)return;
+ VS_MOD_L=buildFighter3D(G.pl.k,FG[G.pl.k].sz,SC_VS,false,S.w,S.ench||0,S.ar||0,S.hl||0,S.shadow);
+ const ek=G.en.k;VS_MOD_R=buildFighter3D(ek,FG[ek].sz*(G.boss?1.08:1),SC_VS,false,0,0,G.boss?2:1,G.boss?3:0,S.shadow);
+}
+function openVsScreen(){
+ if(!G)return;
+ const g=G,D=DF[g.lv.df]||DF[1],lv=lvInfo(S.sel),sg=STG[g.stageIdx]||STG[0];
+ const modeTxt=g.mode==='training'?'ROUND 0 • TRAINING PRACTICE':g.mode==='bossrush'?`BOSS DUEL ${g.stageIdx+1}/5`:g.mode==='survival'?`SURVIVAL WAVE ${g.wave}`:g.boss?`STAGE ${g.stageIdx+1} BOSS BATTLE!`:`STAGE ${g.stageIdx+1} • NORMAL VILLAIN ${g.enIdx+1}/3`;
+ const topEl=$('vs-mode');topEl.textContent=modeTxt;topEl.classList.toggle('boss',!!g.boss);
+ $('vs-pn').textContent=HER[S.sel][0].toUpperCase();
+ $('vs-pmeta').textContent=`Lv.${lv.lv} • ${WP[S.w].n} • ${ARMORS[S.ar].n}`;
+ $('vs-en').textContent=g.mode==='training'?'TRAINING DUMMY':g.en_name.toUpperCase();
+ const badgeEl=$('vs-ebadge');
+ badgeEl.textContent=g.mode==='training'?'PRACTICE PARTNER':g.boss?'STAGE BOSS':'NORMAL VILLAIN';
+ badgeEl.classList.toggle('boss',!!g.boss);
+ $('vs-emeta').textContent=g.mode==='training'?'Infinite Practice HP':`${g.boss?'Boss':'Villain'} • HP ${g.en.mh}`;
+ $('vs-stg').textContent=`${sg[0].toUpperCase()} • ${D.n}`;
+ VS_T=0;VS_CD=150;
+ $('vs-btn').textContent='FIGHT NOW! (3)';
+ go('svs');
+}
+function beginArenaFight(){
+ if(cur!=='svs')return;
+ VS_CD=0;
+ $('trbar').classList.toggle('on',G&&G.mode==='training');
+ if(G)$('trtxt').textContent='TRAINING PRACTICE • Hit Combos & ULT, then tap FINISH ->';
+ go('sm');
+ if(G)showBanner(G.mode==='bossrush'?`BOSS ${G.stageIdx+1}`:G.mode==='survival'?`WAVE ${G.wave}`:G.mode==='training'?'TRAINING':'ROUND 1',36);
+}
 function rebuildDojoModel(){
  if(!SC_DOJO)return;
  if(DOJO_MOD){SC_DOJO.remove(DOJO_MOD.root);DOJO_MOD=null}
@@ -1036,18 +1128,18 @@ function startMatch(){
  buildArena3D(stageIdx);
  const {p,e,lvd,sg,en,boss,D,lv}=spawnWaveEnemy(stageIdx,enIdx,waveNum,carryHp);
  CAM_ANG=0;CAM_POS.set(0,4.5,11.0);CAM_TGT.set(0,1.1,0);
- G={pl:p,en:e,lv:lvd,pr:[],tx:[],hs:0,sh:0,t:0,over:0,ot:0,pz:0,koSlow:0,ultCam:0,intro:55,banT:0,orbT:300,cmb:0,maxCmb:0,firstHit:0,shocks:0,cmbt:0,boss,en_name:en[0],mode:MODE,stageIdx,enIdx,wave:waveNum};
+ G={pl:p,en:e,lv:lvd,pr:[],tx:[],hs:0,sh:0,t:0,over:0,ot:0,pz:0,koSlow:0,ultCam:0,intro:55,banT:0,orbT:300,cmb:0,maxCmb:0,firstHit:0,shocks:0,trHits:0,cmbt:0,boss,en_name:en[0],mode:MODE,stageIdx,enIdx,wave:waveNum};
  K={};Q={};JOY.x=0;JOY.z=0;JOY.on=0;$('pz').classList.remove('on');$('cmb').classList.remove('on');$('ban').classList.remove('on');
  const mLabel=MODE==='bossrush'?`BOSS RUSH ${stageIdx+1}/5`:MODE==='survival'?`SURVIVAL WAVE ${waveNum}`:MODE==='training'?'TRAINING DOJO':`STAGE ${stageIdx+1} \u2022 ${sg[0].toUpperCase()}`;
  $('mt').textContent=`${mLabel} \u2022 ${D.n}`;$('me').textContent=MODE==='training'?'PRACTICE COMBOS & ULT':`${boss?'BOSS \u2022 ':''}${en[0].toUpperCase()}`;
  $('pn').textContent=`${HER[S.sel][0].toUpperCase()} [Lv.${lv.lv}]`;$('pw').textContent=WP[S.w].n;$('en').textContent=en[0].toUpperCase();
  document.querySelectorAll('.j').forEach((b,i)=>b.classList.toggle('lk',!S.jo[i]));$('dm').innerHTML=`<i class="coin-i"></i> ${S.c} &nbsp; <i class="gem-i"></i> ${S.d}`;
- applyPose3D(p);applyPose3D(e);showBanner(MODE==='bossrush'?`BOSS ${stageIdx+1}`:MODE==='survival'?`WAVE ${waveNum}`:'ROUND 1',36);
+ applyPose3D(p);applyPose3D(e);
  return true;
 }
-function nextEnemy(){if(startMatch())go('sm')}
+function nextEnemy(){launchMatch()}
 function pause(){if(!G||G.over)return;G.pz=G.pz?0:1;$('pz').classList.toggle('on',!!G.pz);K={}}
-function quitMatch(){save();go('swm')}
+function quitMatch(){$('trbar').classList.remove('on');save();go('swm')}
 function sa(f,t){const A_=AT[t],a={t,f:0,w:A_.w,a:A_.a,r:A_.r,dm:A_.dm,rad:A_.rad,fx:null,hitMask:0,sh:0};if(t=='combo'){a.fx=HER[f.k][4];if(a.fx=='fire'||a.fx=='wave')a.sh=1}f.a=a;f.blk=0;f.prevTip=null;f.st='atk';const o=f.pl?G.en:G.pl;f.yaw=Math.atan2(o.x-f.x,o.z-f.z)}
 
 function hit(a,t,dm,heavy,cx,cy,cz,launch=0){
@@ -1080,8 +1172,11 @@ function hit(a,t,dm,heavy,cx,cy,cz,launch=0){
  }
  t.hp=Math.max(0,t.hp-dm);ftx(t.x,t.y+2.25,t.z,'-'+dm,t.pl?'#ff6b6b':'#ffe08a');
  if(a.pl)a.ch=Math.min(100,a.ch+5);
- if(g.mode==='training'&&!t.pl&&t.hp<100)t.hp=t.mh;
- if(t.hp<=0){t.dead=1;t.a=null;t.hs=0;g.sh=RM?0:0.45;g.koSlow=36;t.vx=nx*0.32;t.vz=nz*0.32;t.vy=0.18;haptic([45,30,80]);showBanner('K.O.!',65)}
+ if(g.mode==='training'&&!t.pl){
+  g.trHits=(g.trHits||0)+1;if(t.hp<100)t.hp=t.mh;
+  if(g.trHits===3){$('trtxt').textContent='GREAT! Tap FINISH TRAINING → when ready for Stage 1!';toast('Practice ready! Tap FINISH TRAINING when ready')}
+ }
+ if(t.hp<=0){t.dead=1;t.a=null;t.hs=0;g.sh=RM?0:0.45;g.koSlow=36;t.vx=nx*0.32;t.vz=nz*0.32;t.vy=0.18;haptic([45,30,80]);showBanner(t.pl?'K.O.! YOU WERE DEFEATED':(g.boss?'BOSS DEFEATED!':g.en_name.toUpperCase()+' DEFEATED!'),72)}
  return 1;
 }
 
@@ -1225,7 +1320,12 @@ function endM(w){
 }
 
 function showRes(){
- const g=G,w=g.win,b=g.bk;$('rt').textContent=w?(g.champ?'Champion!':'You win!'):'Defeated';$('rt').style.color=w?'#fff4c2':'#ff6b6b';
+ $('trbar').classList.remove('on');
+ const g=G,w=g.win,b=g.bk;$('rt').textContent=w?(g.champ?'Champion!':(g.boss?'Boss Defeated!':'You win!')):'Defeated';$('rt').style.color=w?'#fff4c2':'#ff6b6b';
+ const nextSg=STG[S.st]||STG[0],nextEn=nextSg[2][S.en]||nextSg[2][0];
+ const nxtLbl=g.mode==='campaign'&&!g.champ?` • Next: ${nextEn[0]}${S.en===3?' (STAGE BOSS!)':''}`:'';
+ $('w-defeat').textContent=w?`${g.en_name.toUpperCase()} DEFEATED!${nxtLbl}`:`DEFEATED BY ${g.en_name.toUpperCase()}`;
+ $('w-defeat').style.color=w?'#ffd875':'#ff8a8a';
  const row=(l,c)=>`<div class="wrow"><span>${l}</span><span><i class="coin-i"></i>${c}</span></div>`;
  $('wrows').innerHTML=w?(row('PRIZE',b.prize)+row('PERFECT \u00D7'+(b.perf?1:0),b.perf)+row('FIRST STRIKE \u00D7'+(b.first?1:0),b.first)+row('MAX COMBO \u00D7'+g.maxCmb,b.cmb)+row('SHOCK \u00D7'+g.shocks,b.shk)+row((DF[g.lv.df]?.n||'NORMAL')+' STYLE',b.style)):row('CONSOLATION PRIZE',15);
  $('w-xp').textContent=`\u2605 +${g.xpGain}${g.lvlUp?' (LV '+g.lvlUp+'!)':''}`;
@@ -1287,8 +1387,24 @@ function drawDojo3D(){
  R3.setScissorTest(false);
 }
 
+function drawVs3D(){
+ if(cur!='svs'||!R3||!SC_VS||!VS_MOD_L||!VS_MOD_R)return;VS_T++;
+ const rect=cv.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return;
+ R3.setScissorTest(false);R3.setViewport(0,0,rect.width,rect.height);R3.setClearColor(0x000000,0);R3.clear();R3.setScissorTest(true);
+ const drawOne=(el,m,yaw)=>{
+  if(!el||!m)return;const r=el.getBoundingClientRect();if(r.width<=0||r.height<=0)return;
+  const x=r.left-rect.left,y=rect.height-(r.bottom-rect.top);R3.setViewport(x,y,r.width,r.height);R3.setScissor(x,y,r.width,r.height);
+  CAM_VS.aspect=r.width/r.height;CAM_VS.updateProjectionMatrix();
+  const b=Math.sin(VS_T*0.07),p={...P3.idle,py:b*0.03,rS:[-1.08+b*0.06,-0.25,0.15],lS:[-1.18+b*0.06,0.30,-0.15]};
+  m.root.visible=true;m.root.position.set(0,0,0);applyPoseData3D(m,p,yaw,false,false,VS_T,false);
+  R3.render(SC_VS,CAM_VS);m.root.visible=false;
+ };
+ drawOne($('pv-vsl'),VS_MOD_L,0.52);drawOne($('pv-vsr'),VS_MOD_R,-0.52);
+ R3.setScissorTest(false);
+}
+
 let last=0,acc=0;
-function loop(t){requestAnimationFrame(loop);acc+=Math.min(100,t-last);last=t;let n=0;while(acc>=16.667&&n++<5){acc-=16.667;if(cur=='sm')step()}if(n>=5)acc=0;if(cur=='sc')drawSelect3D();else if(cur=='sa')drawDojo3D();else draw()}
+function loop(t){requestAnimationFrame(loop);acc+=Math.min(100,t-last);last=t;let n=0;while(acc>=16.667&&n++<5){acc-=16.667;if(cur=='sm')step();else if(cur=='svs'&&VS_CD>0){VS_CD--;const sec=Math.ceil(VS_CD/60);$('vs-btn').textContent=VS_CD>0?`FIGHT NOW! (${sec})`:'FIGHT NOW!';if(VS_CD===0)beginArenaFight()}}if(n>=5)acc=0;if(cur=='sc')drawSelect3D();else if(cur=='sa')drawDojo3D();else if(cur=='svs')drawVs3D();else draw()}
 initArt();snds();applyCtrlScale();requestAnimationFrame(loop);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>

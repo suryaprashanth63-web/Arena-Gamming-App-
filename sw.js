@@ -1,4 +1,4 @@
-const CACHE = 'afc3d-v4';
+const CACHE = 'afc3d-v5';
 const ASSETS = ['./', './index.html', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 
 self.addEventListener('install', e => {
